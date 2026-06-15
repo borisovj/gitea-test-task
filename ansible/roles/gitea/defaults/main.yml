@@ -1,0 +1,8 @@
+---
+gitea_image: gitea/gitea:1.24.6
+
+gitea_root_dir: /opt/gitea
+gitea_data_dir: /opt/gitea/data
+
+gitea_http_port: 80
+gitea_ssh_port: 22

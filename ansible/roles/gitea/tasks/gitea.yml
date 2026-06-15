@@ -1,0 +1,36 @@
+---
+- name: Create Gitea root directory
+  ansible.builtin.file:
+    path: "{{ gitea_root_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Create Gitea data directory
+  ansible.builtin.file:
+    path: "{{ gitea_data_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy docker-compose file
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ gitea_root_dir }}/docker-compose.yml"
+    mode: "0644"
+
+- name: Start Gitea
+  community.docker.docker_compose_v2:
+    project_src: "{{ gitea_root_dir }}"
+    state: present
+    remove_orphans: true
+
+- name: Get Gitea container information
+  community.docker.docker_container_info:
+    name: gitea
+  register: gitea_container
+
+- name: Verify Gitea container is running
+  ansible.builtin.assert:
+    that:
+      - gitea_container.exists
+      - gitea_container.container.State.Status == 'running'
+    fail_msg: Gitea container is not running

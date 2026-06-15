@@ -1,0 +1,7 @@
+---
+- name: Deploy Gitea
+  hosts: gitea
+  become: true
+
+  roles:
+    - gitea

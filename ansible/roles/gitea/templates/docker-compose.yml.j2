@@ -1,0 +1,14 @@
+services:
+  gitea:
+    image: {{ gitea_image }}
+
+    container_name: gitea
+
+    restart: always
+
+    ports:
+      - "{{ gitea_http_port }}:3000"
+      - "{{ gitea_ssh_port }}:22"
+
+    volumes:
+      - "{{ gitea_data_dir }}:/data"
